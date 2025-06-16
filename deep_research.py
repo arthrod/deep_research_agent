@@ -10,8 +10,8 @@ from dotenv import load_dotenv
 import os
 from tavily import TavilyClient
 from IPython.display import Image, display
-import requests
 import time
+from security import safe_requests
 
 load_dotenv()
 google_api_key=os.getenv('google_api_key')
@@ -78,7 +78,7 @@ def google_image_search(query:str):
   }
 
   # Make the request to the Google Custom Search API
-  response = requests.get(url, params=params)
+  response = safe_requests.get(url, params=params)
   data = response.json()
 
   # Check if the response contains image results

@@ -6,11 +6,11 @@ import tempfile
 import os
 from PIL import Image
 from io import BytesIO
-import requests
 from spire.doc import Document, FileFormat
 import nest_asyncio
 import platform
 from dataclasses import dataclass
+from security import safe_requests
 
 # Apply nest_asyncio to allow nested event loops
 nest_asyncio.apply()
@@ -118,7 +118,7 @@ def paper_to_markdown(paper: dict) -> str:
 def download_as_docx(paper: dict) -> str:
     """Convert a paper dictionary into a DOCX file."""
     def temp_image_file(url: str):
-        image = requests.get(url)
+        image = safe_requests.get(url)
         image = Image.open(BytesIO(image.content))
         with tempfile.NamedTemporaryFile(mode='w', suffix='.png', delete=False) as temp_file:
             image.save(temp_file.name)

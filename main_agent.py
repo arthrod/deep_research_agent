@@ -12,12 +12,12 @@ from dataclasses import dataclass
 from typing import Optional
 from spire.doc import Document,FileFormat
 from spire.doc.common import *
-import requests
 from table_maker import table_maker_engine
 from PIL import Image
 from io import BytesIO, StringIO
 import tempfile
 import pandas as pd
+from security import safe_requests
 
 load_dotenv()
 tavily_key=os.getenv('tavily_key')
@@ -81,7 +81,7 @@ def google_image_search(query:str):
   }
 
   # Make the request to the Google Custom Search API
-  response = requests.get(url, params=params)
+  response = safe_requests.get(url, params=params)
   data = response.json()
 
   # Check if the response contains image results
