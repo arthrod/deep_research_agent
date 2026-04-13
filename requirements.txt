@@ -1,5 +1,5 @@
 ipython==9.0.2
-Pillow==11.2.0
+Pillow==12.2.0
 pydantic==2.11.2
 pydantic_ai==0.0.52
 pydantic_graph==0.0.52
